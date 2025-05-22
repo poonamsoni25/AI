@@ -1,0 +1,19 @@
+body {
+    margin: 0;
+    overflow: hidden; /* Hide scrollbars and prevent letters from causing overflow */
+    background-color: #f0f0f0; /* Light gray background for contrast */
+}
+
+#letter-container {
+    position: relative; /* Establishes a positioning context for the letters */
+    width: 100vw;
+    height: 100vh;
+}
+
+.letter {
+    position: absolute; /* Positioned relative to letter-container */
+    top: -50px; /* Start above the screen */
+    font-size: 24px; /* Default font size, can be randomized later */
+    font-family: 'Arial', sans-serif; /* Basic font */
+    user-select: none; /* Prevent text selection of falling letters */
+}
