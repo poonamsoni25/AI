@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Show Workshop Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0220;
+      --bg-light: rgba(20, 12, 60, 0.85);
+      --neon-purple: #a855f7;
+      --neon-pink: #ff2d92;
+      --neon-blue: #38bdf8;
+      --neon-yellow: #fde047;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5f5;
+      --card-bg: rgba(41, 22, 84, 0.7);
+      --border-glow: rgba(168, 85, 247, 0.4);
+      --shadow-glow: 0 20px 60px rgba(56, 189, 248, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.25), transparent 40%),
+                  radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.35), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(255, 45, 146, 0.25), transparent 40%),
+                  #050015;
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.02em;
+      margin-top: 0;
+      color: var(--text-light);
+    }
+
+    p {
+      color: var(--text-muted);
+      margin: 0.5rem 0 0;
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: relative;
+      padding: 4rem 0 5rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 380px;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.15));
+      color: var(--neon-blue);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      border: 1px solid rgba(168, 85, 247, 0.6);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+      margin: 1.5rem 0 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      max-width: 30rem;
+      color: var(--text-light);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      padding: 0.95rem 2.8rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 999px;
+      color: var(--bg-dark);
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      box-shadow: 0 14px 30px rgba(168, 85, 247, 0.4);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.6);
+    }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      background: rgba(15, 6, 36, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.75rem 1.2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.15);
+    }
+
+    .countdown div {
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--neon-blue);
+    }
+
+    .hero-visual {
+      flex: 1 1 320px;
+      position: relative;
+      max-width: 480px;
+      border-radius: 26px;
+      padding: 1.5rem;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.08), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(88, 28, 135, 0.4);
+      box-shadow: 0 40px 80px rgba(15, 118, 110, 0.22);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      filter: saturate(1.3) brightness(1.05);
+    }
+
+    .floating-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(10, 1, 28, 0.8);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--neon-yellow);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 12px 25px rgba(253, 224, 71, 0.25);
+    }
+
+    section {
+      margin: 4.5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .glow-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.5), transparent);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .about-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .about-card {
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 45, 146, 0.55);
+    }
+
+    .about-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-card p {
+      margin-top: 0.4rem;
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .step-card {
+      position: relative;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(165deg, rgba(255, 45, 146, 0.15), rgba(56, 189, 248, 0.08));
+      border-radius: 20px;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      box-shadow: 0 25px 60px rgba(168, 85, 247, 0.18);
+      overflow: hidden;
+    }
+
+    .step-number {
+      position: absolute;
+      top: -20px;
+      right: 20px;
+      font-size: 5rem;
+      font-weight: 800;
+      color: rgba(168, 85, 247, 0.1);
+    }
+
+    .step-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .segment-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .segment-card {
+      padding: 1.5rem;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.15), rgba(10, 1, 30, 0.75));
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.15);
+    }
+
+    .segment-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      font-size: 1.6rem;
+    }
+
+    .benefits-list {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(15, 6, 36, 0.75);
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .benefit-check {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.25));
+      color: var(--neon-yellow);
+      font-size: 1.3rem;
+    }
+
+    .inside-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .inside-card {
+      padding: 1.4rem 1.6rem;
+      background: rgba(10, 1, 30, 0.7);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 45, 146, 0.35);
+      box-shadow: 0 16px 40px rgba(255, 45, 146, 0.2);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .testimonials {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .testimonial-card {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.18), rgba(10, 1, 30, 0.85));
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(56, 189, 248, 0.22);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(168, 85, 247, 0.5);
+    }
+
+    .testimonial-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stars {
+      color: var(--neon-yellow);
+      font-size: 1rem;
+    }
+
+    .pricing-card {
+      margin: 0 auto;
+      max-width: 560px;
+      padding: 2.5rem 3rem;
+      background: linear-gradient(145deg, rgba(255, 45, 146, 0.25), rgba(56, 189, 248, 0.2));
+      border-radius: 28px;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      text-align: center;
+      box-shadow: 0 40px 80px rgba(255, 45, 146, 0.28);
+    }
+
+    .pricing-amount {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--neon-yellow);
+      margin-bottom: 1rem;
+      text-shadow: 0 0 15px rgba(253, 224, 71, 0.5);
+    }
+
+    .pricing-includes {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.5rem 0 2.2rem;
+    }
+
+    .pricing-includes li {
+      list-style: none;
+      background: rgba(10, 1, 30, 0.65);
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+    }
+
+    .final-cta {
+      text-align: center;
+      margin: 4rem 0 5rem;
+    }
+
+    .final-cta button {
+      padding: 1.1rem 3.5rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(118, 46, 255, 0.95), rgba(56, 189, 248, 0.95));
+      border: 2px solid rgba(253, 224, 71, 0.6);
+      color: var(--bg-dark);
+      cursor: pointer;
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.4);
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .final-cta button:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 24px 60px rgba(56, 189, 248, 0.55);
+    }
+
+    .final-cta p {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--neon-yellow);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.07;
+      background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+
+    .floating-orb {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.6), rgba(168, 85, 247, 0));
+      filter: blur(0px);
+      animation: float 12s ease-in-out infinite;
+      opacity: 0.4;
+    }
+
+    .floating-orb.one {
+      top: -60px;
+      left: -80px;
+      animation-delay: 0s;
+    }
+
+    .floating-orb.two {
+      bottom: -80px;
+      right: -60px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(20px, -30px, 0) scale(1.05);
+      }
+    }
+
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding-top: 3rem;
+        padding-bottom: 4rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .countdown {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-actions {
+        align-items: center;
+      }
+
+      .countdown div {
+        min-width: auto;
+      }
+
+      .pricing-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="page-container">
+    <header>
+      <div class="hero-text">
+        <span class="hero-tag">Game On · Team Edition</span>
+        <h1 class="hero-title">Turn Your Team Into Game-Show Champions</h1>
+        <p class="hero-subtitle">Join a high-voltage, interactive workshop where your crew learns game-show tactics, bonds through epic challenges, and competes live under the spotlight.</p>
+        <div class="hero-actions">
+          <button class="cta-button">Register Now</button>
+          <div class="countdown" id="countdown">
+            <div>
+              <span id="days">00</span>
+              Days
+            </div>
+            <div>
+              <span id="hours">00</span>
+              Hours
+            </div>
+            <div>
+              <span id="minutes">00</span>
+              Minutes
+            </div>
+            <div>
+              <span id="seconds">00</span>
+              Seconds
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-badge">⚡ Live Studio Energy</div>
+        <img src="https://images.unsplash.com/photo-1464375117522-1311d0e5126f?auto=format&fit=crop&w=900&q=80" alt="Participants on stage with buzzers">
+      </div>
+    </header>
+
+    <section id="about">
+      <h2 class="section-title">What This Workshop Is About</h2>
+      <div class="glow-divider"></div>
+      <div class="grid about-grid">
+        <div class="about-card">
+          <div class="about-icon">🎯</div>
+          <h3>Creativity Unlocked</h3>
+          <p>Master rapid-fire ideation and on-your-feet storytelling built for live game-show stages.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🤝</div>
+          <h3>Team Bonding</h3>
+          <p>Forge deeper connection as teammates strategize, cheer, and tackle wild interactive rounds.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🚀</div>
+          <h3>Performance Boost</h3>
+          <p>Transform presentation skills and stage presence with expert coaching and instant feedback.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🏆</div>
+          <h3>Competitive Fun</h3>
+          <p>Feel the adrenaline of buzzer-beating wins and leaderboard showdowns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="glow-divider"></div>
+      <div class="grid steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Join the Workshop</h3>
+          <p>Secure your seats and enter the studio—lights, audience, action.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Learn Techniques</h3>
+          <p>Unlock insider moves from pro hosts and producers for game-show stagecraft.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Play Real Challenges</h3>
+          <p>Compete in buzzer battles, trivia sprints, and roleplay scenarios built for hype.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Win Rewards</h3>
+          <p>Climb neon leaderboards, unlock team perks, and celebrate victory.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-for">
+      <h2 class="section-title">Who It’s For</h2>
+      <div class="glow-divider"></div>
+      <div class="grid segment-grid">
+        <div class="segment-card">
+          <div class="segment-icon">👥</div>
+          <h3>Teams</h3>
+          <p>Ready to turn meetings into electrifying showdowns.</p>
+        </div>
+        <div class="segment-card">
+          <div class="segment-icon">🎨</div>
+          <h3>Creators</h3>
+          <p>Looking to spice content with live-game flair.</p>
+        </div>
+        <div class="segment-card">
+          <div class="segment-icon">🎓</div>
+          <h3>Students</h3>
+          <p>Sharpen energy, confidence, and collaborative muscles.</p>
+        </div>
+        <div class="segment-card">
+          <div class="segment-icon">🏢</div>
+          <h3>Corporate Groups</h3>
+          <p>Shake up offsites with unforgettable, performance-driven fun.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-attend">
+      <h2 class="section-title">Why Attend</h2>
+      <div class="glow-divider"></div>
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <div>
+            <h3>Builds Confidence</h3>
+            <p>Own the stage with bold delivery coaching and hot-seat drills.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <div>
+            <h3>Enhances Communication</h3>
+            <p>Boost clarity and charisma with rapid feedback and improv magic.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <div>
+            <h3>Boosts Teamwork</h3>
+            <p>Strategize under pressure, sync signals, and celebrate bright wins.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-check">✓</div>
+          <div>
+            <h3>Super Engaging</h3>
+            <p>High-tempo rounds, glowing set design, and custom challenges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <h2 class="section-title">What’s Inside the Workshop</h2>
+      <div class="glow-divider"></div>
+      <div class="grid inside-grid">
+        <div class="inside-card">Live Challenges</div>
+        <div class="inside-card">Roleplay</div>
+        <div class="inside-card">Trivia Sessions</div>
+        <div class="inside-card">Game Mechanics</div>
+        <div class="inside-card">Fun Leaderboards</div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <h2 class="section-title">Testimonials</h2>
+      <div class="glow-divider"></div>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-photo">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" alt="Testimonial from Maya Collins">
+            </div>
+            <div>
+              <strong>Maya Collins</strong>
+              <div class="stars">★★★★★</div>
+              <p>Creative Director, NeonWave</p>
+            </div>
+          </div>
+          <p>“Our team walked out buzzing. The challenges are high-octane, the coaching is elite, and the vibe feels like primetime TV.”</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-photo">
+              <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80" alt="Testimonial from Jordan Reeves">
+            </div>
+            <div>
+              <strong>Jordan Reeves</strong>
+              <div class="stars">★★★★★</div>
+              <p>Team Lead, PixelForge Labs</p>
+            </div>
+          </div>
+          <p>“From the first buzzer hit we were locked in. Communication, confidence, and chemistry shot through the roof.”</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-photo">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80" alt="Testimonial from Priya Singh">
+            </div>
+            <div>
+              <strong>Priya Singh</strong>
+              <div class="stars">★★★★★</div>
+              <p>Student Producer, Ignite U</p>
+            </div>
+          </div>
+          <p>“It’s everything you love about game shows—live, loud, and wildly fun. I’ve never seen a workshop bring out so much energy.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Pricing</h2>
+      <div class="glow-divider"></div>
+      <div class="pricing-card">
+        <div class="floating-orb one"></div>
+        <div class="floating-orb two"></div>
+        <h3>All-Access Studio Pass</h3>
+        <div class="pricing-amount">$799 / team</div>
+        <ul class="pricing-includes">
+          <li>3-hour live game-show workshop</li>
+          <li>Professional host + production crew</li>
+          <li>Customized team challenges</li>
+          <li>Digital highlight reel & leaderboard wrap</li>
+        </ul>
+        <button class="cta-button">Register Now</button>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <button>Register Now</button>
+      <p>Limited Seats. Don’t think — play.</p>
+    </section>
+  </div>
+
+  <footer>
+    © 2024 Game Show Workshop. All rights reserved.
+  </footer>
+
+  <script>
+    const countdownElement = document.getElementById('countdown');
+    if (countdownElement) {
+      const eventDate = new Date();
+      eventDate.setDate(eventDate.getDate() + 21);
+      eventDate.setHours(18, 0, 0, 0);
+
+      const updateCountdown = () => {
+        const now = new Date().getTime();
+        const distance = eventDate.getTime() - now;
+
+        if (distance <= 0) {
+          countdownElement.innerHTML = '<div><span>00</span>Started</div>';
+          clearInterval(interval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      };
+
+      updateCountdown();
+      const interval = setInterval(updateCountdown, 1000);
+    }
+  </script>
+</body>
+</html>
