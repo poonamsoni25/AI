@@ -1,80 +1,47 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# IDE and editors
-.idea/
-.vscode/
-
+```
 # Dependencies
 node_modules/
-/node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# Testing
-/coverage
-
-# Next.js
-/.next/
-/out/
-next-env.d.ts
-*.tsbuildinfo
-
-# Production builds
-/build
+# Build outputs
 dist/
-dist
+build/
+coverage/
+htmlcov/
 
-# Environment files (comprehensive coverage)
+# Environment variables
+.env
+.env.local
+.env.*
 
-*token.json*
-*credentials.json*
-
-# Logs and debug files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-dump.rdb
-
-# System files
-.DS_Store
-*.pem
-
-# Python
+# Python cache
 __pycache__/
-*pyc*
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
 venv/
 .venv/
+.env/
 
-# Development tools
-chainlit.md
-.chainlit
-.ipynb_checkpoints/
-.ac
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Deployment
-.vercel
+# OS generated
+.DS_Store
+Thumbs.db
 
-# Data and databases
-agenthub/agents/youtube/db
+# Logs
+*.log
 
-# Archive files and large assets
-**/*.zip
-**/*.tar.gz
-**/*.tar
-**/*.tgz
-*.pack
-*.deb
-*.dylib
+# Temporary files
+*.tmp
 
-# Build caches
-.cache/
-
-# Mobile development
-android-sdk/ 
+# Coverage
+.coverage
+```
